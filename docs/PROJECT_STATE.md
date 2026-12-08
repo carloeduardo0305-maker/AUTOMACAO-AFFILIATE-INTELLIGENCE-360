@@ -1,6 +1,6 @@
 # Estado do projeto
 
-**Registro de 7 de dezembro de 2026.** Último prompt executado nesta entrega: **02 · Governança, memória permanente e protocolo de desenvolvimento**. Última etapa validada: **Prompt 02, no escopo documental**. A validação de base do Prompt 01 foi confirmada no [PR #1](https://github.com/carloeduardo0305-maker/AUTOMACAO-AFFILIATE-INTELLIGENCE-360/pull/1), incorporado à `main` no commit `523ccfa`.
+**Registro de 7 de dezembro de 2026.** Último prompt executado: **03 · Arquitetura Central e Fundação Tecnológica**. A fundação está testada localmente. As etapas anteriores foram confirmadas na `main` em `523ccfa` e `3017fda`.
 
 ## Estados padronizados
 
@@ -19,20 +19,20 @@
 | --- | --- | --- |
 | Documentação inicial e configuração de exemplo | VALIDATED | Entrega do Prompt 01 conferida na `main`. O exemplo contém seis campos vazios e as regras de exclusão foram conferidas. |
 | Governança, requisitos e memória permanente | VALIDATED | Validação documental do Prompt 02 com inventário, referências, estados, critérios e controles registrados no repositório. |
-| Funcionalidades parcialmente implementadas | NOT_STARTED | Nenhum módulo com implementação parcial observada. |
-| Aplicação, testes e módulos de negócio | NOT_STARTED | Checkout sem código da aplicação, manifesto, lockfile, banco, migrações, suíte ou workflows de CI. Os 25 módulos e seus critérios estão em [inventário](MODULES.md). |
-| Agentes operacionais, automação e operação 24 horas | NOT_STARTED | Controles e níveis definidos em [governança](AI_GOVERNANCE.md). Implementação e testes operacionais pendentes. |
+| Fundação web e API | TESTED | Página inicial com versão, ambiente, estado e temas claro e escuro. Liveness e readiness validados em HTTP local. |
+| Worker, configuração, CORE e contratos | TESTED | A tarefa técnica foi executada com fila local e a política inicial foi testada. Sem fila real, o Worker sinaliza indisponibilidade para consumo. |
+| Observabilidade, tokens e verificações automáticas | TESTED | Logs JSON do Worker, validações de formatação, tipagem, lint e testes locais. Workflow definido para CI. |
+| Isolamento multimarca e governança operacional | IN_PROGRESS | IDs nos contratos, classificação de estados e bloqueios iniciais. Persistência, autorização por organização e política distribuída pendentes. |
+| Banco e módulos comerciais | NOT_STARTED | Sem banco conectado, migração comercial, autenticação, agentes ou integrações operacionais. |
 
 ## Integrações e dependências externas
 
-GitHub está em uso para versionamento e revisão do repositório. Nenhuma integração operacional da plataforma está configurada. Contas, acesso, ambientes, credenciais, planos e validações de Railway, Supabase, OpenAI e demais fornecedores dependem das entregas que os utilizarem. Programas de afiliados, canais e n8n continuam previstos ou opcionais, conforme o [registro de integrações](INTEGRATIONS.md).
+GitHub está em uso para versionamento, revisão e integração contínua. A fundação local dispensa serviços comerciais, PostgreSQL real e credenciais. Consulte o [registro de integrações](INTEGRATIONS.md) para permissões e dependências futuras.
 
 ## Verificações e erros conhecidos
 
-- Prompt 01, histórico. Foram conferidos os 12 arquivos da entrega na `main`, comparados com os arquivos locais. A revisão inicial registrou 26 referências internas válidas e regras Git verificadas.
-- Prompt 02. Foram conferidos escopo do diff, referências Markdown locais, catálogo de módulos e dependências, estados, agentes e níveis, modelo de relatório, campos vazios do exemplo e regras de exclusão do Git.
-- Testes da aplicação, CI do aplicativo, integrações operacionais, produção e validação de operação contínua permanecem indisponíveis nesta entrega. Não há erro crítico conhecido no escopo documental.
+Os verificadores locais cobrem instalação com lockfile, lint, tipos, formatação, testes Vitest, build e smoke dos dois serviços. Consulte o [relatório do Prompt 03](VALIDATION_PROMPT_03.md) para resultados e os 22 critérios de aceite. Persistência, fila real, política centralizada, deploy e operação contínua permanecem pendentes. Nenhuma limitação desses componentes é representada por estado de saúde positivo.
 
 ## Próxima etapa recomendada
 
-**Prompt 03 — Arquitetura Central**, mediante solicitação do proprietário. Use os requisitos, as dependências e os critérios de aceite registrados como entradas da arquitetura. Confirme contas, custos e acessos somente quando a etapa autorizada exigir. Consulte o [roadmap](ROADMAP.md) para a distinção entre sequência de prompts e fases do produto.
+**Prompt 04 — Modelagem de dados**, mediante solicitação. Use os contratos de organização, marca, tarefas e auditoria como entradas e confira o escopo autorizado antes de criar migrações ou provisionar recursos.

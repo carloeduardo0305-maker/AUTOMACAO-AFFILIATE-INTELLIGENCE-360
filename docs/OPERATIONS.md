@@ -1,6 +1,6 @@
 # Operação e continuidade
 
-Estas diretrizes orientam a futura operação em nuvem. Consulte [arquitetura](ARCHITECTURE.md) para desenho técnico e [estado do projeto](PROJECT_STATE.md) para implementação observada.
+Estas diretrizes orientam a futura operação em nuvem. A fundação local implementa dois processos, liveness e readiness separados, logs e encerramento gracioso do Worker. Veja [Worker](WORKER.md) para como verificar e para os limites da fila de teste. Consulte [arquitetura](ARCHITECTURE.md) para desenho técnico e [estado do projeto](PROJECT_STATE.md) para implementação observada.
 
 | Área | Diretriz |
 | --- | --- |

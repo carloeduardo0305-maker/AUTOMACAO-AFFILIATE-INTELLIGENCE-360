@@ -1,6 +1,6 @@
 # Segurança
 
-Os controles deste documento são requisitos para os módulos futuros. Consulte o [estado do projeto](PROJECT_STATE.md) para ver quais proteções já existem.
+Os controles deste documento abrangem a fundação e os módulos futuros. Consulte o [estado do projeto](PROJECT_STATE.md) para ver quais proteções já existem.
 
 ## Credenciais e permissões
 
@@ -30,5 +30,13 @@ Os controles deste documento são requisitos para os módulos futuros. Consulte 
 2. Se um segredo vazar, revogue ou rotacione a credencial no provedor e atualize as referências autorizadas. Preserve evidências sem publicar segredos. Avalie o histórico Git e coordene eventual limpeza com os responsáveis.
 3. Delimite o impacto e avalie comunicações exigidas conforme a LGPD, contratos e regras dos provedores aplicáveis.
 4. Verifique a correção e a recuperação em ambiente isolado. Retome produção mediante aprovação e registre a causa e as medidas corretivas.
+
+## Bloqueios implementados
+
+A configuração inicial usa autonomia 0, Kill Switch ativo e ações externas e pagas desativadas. O CORE verifica disponibilidade da funcionalidade, autorização e, quando aplicável, liberação de acesso externo e orçamento verificado. As flags atuais permanecem desativadas. O Worker registra somente a tarefa técnica local e a bloqueia em homologação e produção.
+
+O Kill Switch atual é avaliado a partir do ambiente de cada processo. A alteração exige reinício do processo e não garante coordenação entre instâncias ou interrupção de ações já em andamento. O objetivo futuro é ler um estado central persistente antes de efeitos externos e cancelar com segurança quando houver suporte. Os testes verificam os bloqueios no escopo desta fundação.
+
+Os logs admitem metadados operacionais permitidos, sanitizam padrões de segredos e evitam payloads, cabeçalhos e exceções brutas. A sanitização é complementar. Use mensagens controladas e nunca envie dados pessoais ou credenciais ao logger.
 
 Referência do provedor para [chaves do Supabase](https://supabase.com/docs/guides/api/api-keys).

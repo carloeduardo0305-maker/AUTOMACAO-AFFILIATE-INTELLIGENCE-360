@@ -1,0 +1,21 @@
+{
+  "name": "@ai360/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env.local --watch src/main.ts --local-test",
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/main.mjs",
+    "start": "node dist/main.mjs"
+  },
+  "dependencies": {
+    "@ai360/config": "workspace:*",
+    "@ai360/contracts": "workspace:*",
+    "@ai360/core": "workspace:*",
+    "@ai360/observability": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

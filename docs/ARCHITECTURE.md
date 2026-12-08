@@ -1,25 +1,49 @@
 # Arquitetura
 
-A arquitetura é uma proposta para as próximas etapas. Consulte o [estado do projeto](PROJECT_STATE.md) para saber o que existe no repositório.
+O Prompt 03 implementou um monorepo com dois processos Node.js independentes e lógica compartilhada. Consulte o [estado do projeto](PROJECT_STATE.md) para o alcance da validação.
 
-## Implantação inicial prevista
+## Arquitetura executável
 
-Um monólito modular em Next.js no Railway concentra a interface web, rotas HTTP e casos de uso. Supabase fornece PostgreSQL gerenciado e, na etapa de autenticação, Supabase Auth. GitHub hospeda o código e a revisão de mudanças. Módulos de negócio usam interfaces para acessar provedores externos, com autorização centralizada e controles no banco.
-
-```text
-Operador e sites de ofertas
-            |
-            v
-Next.js no Railway ---- Supabase Auth + PostgreSQL
-            |                       ^
-            v                       |
-Casos de uso e adaptadores ---- Tarefas persistidas
-            |
-            +---- APIs oficiais dos programas e canais
-            +---- OpenAI API para conteúdo, quando habilitada
+```mermaid
+flowchart LR
+    B[Navegador] --> W[Web e API Next.js]
+    W --> U[Tokens UI]
+    W --> C[Config, Core e contratos]
+    R[Worker Node.js] --> C
+    R --> O[Logs estruturados]
+    R --> F[Fila em memória de teste local]
+    R -. futura .-> Q[Fila persistente e agendamento]
+    Q -. futuro .-> P[(PostgreSQL / Supabase)]
+    I[Contratos de adaptadores] --> C
+    I -. sem conexões .-> E[Provedores externos]
+    classDef implemented fill:#d7f7e8,stroke:#06734f,color:#0b2b22
+    classDef planned fill:#fff0cd,stroke:#9f5a00,color:#392200
+    classDef unavailable fill:#f1e9e9,stroke:#8a3434,color:#3d1d1d
+    class B,W,U,C,R,O,F,I implemented
+    class Q planned
+    class P,E unavailable
 ```
 
-O processo web começa como serviço Node.js persistente. Quando houver tarefas demoradas ou agendadas, execute um consumidor separado no Railway, no mesmo repositório, se os requisitos e o orçamento justificarem. Solicitações web ficam curtas. PostgreSQL mantém o estado durável das tarefas e o histórico de execução. Reavalie a necessidade de fila gerenciada com dados de volume e latência.
+Verde indica componentes executáveis ou contratos já presentes. Âmbar indica componentes planejados. Rosado indica integrações ainda indisponíveis nesta fundação. A interface e a API coexistem em `apps/web`, separadas por rotas. `apps/worker` executa tarefas sem depender da web. A web não usa o estado do Worker para declarar a própria prontidão.
+
+`packages/contracts` define mensagens versionadas e validação Zod, incluindo IDs de organização, marca, campanha, execução e tarefa. `packages/core` reúne transições de estado, classificação de erros, resultados, disponibilidade de funcionalidades e política de autonomia. `packages/config` separa configuração pública e privada. `packages/integrations` contém contratos de adaptador e `packages/observability` emite logs estruturados. `packages/ui` centraliza tokens dos temas. A regra de domínio do CORE não importa Next.js, React ou provedores.
+
+## Isolamento multimarca
+
+| Conceito | Responsabilidade planejada |
+| --- | --- |
+| Organização | Titular de recursos, dados e autorização. |
+| Marca | Operação comercial com identidade visual, domínio, nichos, canais, integrações, configuração, orçamento, campanhas, regras de autonomia e indicadores. |
+| Nicho | Segmento comercial associado a uma operação. |
+| Campanha | Estratégia de divulgação com escopo, metas e orçamento. |
+| Canal | Meio de distribuição com regras e credenciais próprias. |
+| Integração | Conexão autorizada com fornecedor externo. |
+
+Os contratos transportam organização e marca juntas. Eles validam formato, enquanto a autorização futura deverá verificar vínculo entre os identificadores. A aplicação deverá aplicar autorização no servidor, consultas e tarefas, reforçada na persistência por políticas e restrições que considerem a organização e a marca. Autenticação, RLS e isolamento efetivo dependem de implementação e testes posteriores.
+
+## Persistência planejada
+
+PostgreSQL é o mecanismo previsto, com Supabase como fornecedor inicial. O Prompt 04 é a etapa de modelagem. A fundação dispensa driver, migração vazia e credenciais. A modelagem futura deverá usar migrações em `supabase/migrations`, papéis separados, TLS e transações para operações correlacionadas. Planeje índices para chaves de organização, marca, estado, horário e deduplicação conforme as consultas verificadas. Confirme backup e ensaie restauração antes de operar. Use o desenho de [fila e agendamento](WORKER.md) e os requisitos de [continuidade](OPERATIONS.md).
 
 ## Responsabilidades dos módulos
 
@@ -35,7 +59,7 @@ O processo web começa como serviço Node.js persistente. Quando houver tarefas 
 
 | Tecnologia | Base prevista e critério |
 | --- | --- |
-| Node.js e npm | Node.js **24 LTS** e npm compatível. A série 24 cobre os requisitos de Node dos pacotes consultados e deve ser alinhada no desenvolvimento, CI e Railway. |
+| Node.js e pnpm | Node.js **24.22.3 LTS** e pnpm **11.25.0**. O workspace usa `workspace:*` e lockfile único. |
 | Next.js e React | Next.js **16** com App Router e execução Node.js, React **19** com `react-dom` na mesma versão. Os metadados de Next.js 16.5.1 indicam Node.js ≥ 20.9 e compatibilidade com React estável 19. |
 | TypeScript | **6.x** como base estável. A rotina de configuração do Next.js 16.5.1 recomenda `typescript@^6.0.0` para instalação automática. Validar a versão escolhida com o scaffold, a checagem de tipos e o build. |
 | Tailwind CSS | **4.x** com `@tailwindcss/postcss` da mesma série. Conferir a matriz de navegadores modernos antes de definir o suporte do produto. |
@@ -44,7 +68,7 @@ O processo web começa como serviço Node.js persistente. Quando houver tarefas 
 | OpenAI API | Usar via servidor, com o SDK oficial estável compatível com Node.js 24 quando necessário. Selecionar versão do SDK, modelo e limites no módulo que fizer a primeira chamada. |
 | n8n | Integração complementar opcional. Adotar uma versão estável suportada quando houver um caso de uso aprovado. Cada fluxo deve ter autenticação, limites e tratamento de falhas. |
 
-A avaliação inicial usou metadados do npm e fontes oficiais acessíveis no GitHub. As versões exatas dos pacotes serão escolhidas na implementação, com revisão de suporte e alertas de segurança, manifesto e lockfile versionados. A consulta documental não executou um build nem conectou os provedores.
+A avaliação consultou metadados do npm, fontes oficiais e compatibilidade de dependências. As versões exatas do código estão nos manifestos e no lockfile. Consulte [decisões](DECISIONS.md) e [estado do projeto](PROJECT_STATE.md) para o registro de versões e validações.
 
 Fontes técnicas
 

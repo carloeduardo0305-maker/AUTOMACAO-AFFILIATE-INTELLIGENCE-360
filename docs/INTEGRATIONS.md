@@ -32,3 +32,12 @@ Use um registro por serviço e ambiente. Inclua evidência e data da última ver
 | Monitoramento e alertas | Avisos operacionais e evidências | Planejada | A [diretriz operacional](OPERATIONS.md) define os sinais mínimos. | Canais, destinatários, licença, retenção, alertas e custo. |
 
 As referências utilizadas para a avaliação inicial estão em [arquitetura](ARCHITECTURE.md) e [segurança](SECURITY.md). A atividade observada no GitHub refere-se ao trabalho de desenvolvimento. Nenhuma integração operacional da plataforma foi configurada.
+
+
+## Fundação do Prompt 03
+
+O pacote de adaptadores define identificação, capacidades, validação, estado, prazo, cotas, resultado, política de referência e contexto rastreável. A disponibilidade de uma API e a elegibilidade da conta precisam de verificação individual.
+
+- Programas candidatos, estado **Planejada**: Amazon, Shopee, Mercado Livre, AliExpress, Magalu, Hotmart, Kiwify e Eduzz.
+- Canais candidatos, estado **Planejada**: Telegram, Instagram, Facebook, TikTok, YouTube, Pinterest e e-mail.
+- OpenAI e n8n mantêm os estados e as pendências da tabela. As URLs e as operações de todos os candidatos dependem de validação oficial.

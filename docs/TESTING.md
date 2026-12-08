@@ -20,4 +20,9 @@ Execute verificações pertinentes antes e depois de cada mudança quando houver
 - Registre versão, ambiente, dados usados, comando ou roteiro, resultado observado e limitações. Simulações comprovam a lógica exercitada. Validações externas exigem evidência no ambiente permitido.
 - Vincule evidências aos critérios de aceite do módulo. Registre falhas, correções e nova execução. Erros críticos impedem a conclusão da etapa.
 - Defina metas de desempenho, janela de observação, perda de dados e tempo de recuperação antes de testar requisitos operacionais. Ajuste as metas com base em capacidade e custo aprovados.
-- Verificações futuras de CI devem executar os comandos reais do projeto e focar as regressões relevantes. O registro desta estratégia corresponde à entrega documental do Prompt 02.
+- O CI da fundação executa formatação, lint, tipos, Vitest, build e smoke. Consulte [desenvolvimento](DEVELOPMENT.md#como-conferir-o-ci-no-github).
+
+
+## Cobertura do Prompt 03
+
+`pnpm test` cobre configurações públicas e privadas, contratos, estados, erros, flags, autorização, Kill Switch, logs, prontidão e a execução local do Worker com falha, timeout e cancelamento. Após `pnpm build`, `pnpm test:smoke` inicia a web e o Worker compilados, testa a página, o CSS, a saúde, os estados indisponíveis e o encerramento dos processos. A validação de isolamento real, fila persistente, operação contínua e limites financeiros com faturamento depende das etapas correspondentes.
