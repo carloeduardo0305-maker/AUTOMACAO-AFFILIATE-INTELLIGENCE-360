@@ -1,32 +1,38 @@
 # Estado do projeto
 
-**Atualizado em 7 de dezembro de 2026.** A etapa 01 prepara o repositório para iniciar a fundação técnica mediante nova solicitação.
+**Registro de 7 de dezembro de 2026.** Último prompt executado nesta entrega: **02 · Governança, memória permanente e protocolo de desenvolvimento**. Última etapa validada: **Prompt 02, no escopo documental**. A validação de base do Prompt 01 foi confirmada no [PR #1](https://github.com/carloeduardo0305-maker/AUTOMACAO-AFFILIATE-INTELLIGENCE-360/pull/1), incorporado à `main` no commit `523ccfa`.
 
-## Inventário
+## Estados padronizados
 
-| Item | Estado observado |
+| Estado | Significado |
 | --- | --- |
-| Repositório | Checkout local na branch `work`. A inspeção inicial encontrou o commit `a9c6069`, com `README.md` e `.gitignore` rastreados, e a árvore de trabalho limpa. |
-| Documentação | `AGENTS.md` e documentação da etapa 01 em `docs/`, com links no README. |
-| Configuração | `.env.example` contém somente valores vazios. `.gitignore` protege arquivos locais de ambiente, material comum de chaves, artefatos de build e dados temporários. |
-| Aplicação e dependências | Ausentes. O checkout não possui manifesto, lockfile, código da aplicação ou migrações. |
-| Testes e entrega | Ausência de suíte, scripts de verificação da aplicação e workflows de CI/CD. |
-| Provedores e execução | Nenhum serviço foi provisionado, integrado ou exercitado nesta etapa. A operação em nuvem é um objetivo futuro. |
+| NOT_STARTED | Trabalho ainda não iniciado. |
+| IN_PROGRESS | Trabalho iniciado ou parcialmente implementado, com lacunas registradas. |
+| IMPLEMENTED | Entrega presente. Testes ou verificações de aceite ainda podem estar pendentes. |
+| TESTED | Verificações previstas para o contexto executadas com evidências. Pode faltar validação de aceite ou em ambiente real. |
+| VALIDATED | Critérios de aceite comprovados no ambiente necessário. Se depender de uma integração ou teste real, requer evidência desse teste. |
+| BLOCKED | Impedimento identificado, com impacto, condição de resolução e responsável quando conhecido. |
 
-## Verificações da etapa
+## Inventário de execução
 
-- Inspeção do Git e dos arquivos iniciais.
-- Avaliação documental da stack com metadados do npm e fontes oficiais de código e documentação. Build e interoperabilidade com contas reais ficam para as etapas de implementação.
-- Verificação de 10 arquivos novos e 2 modificados, 26 referências Markdown locais e 6 variáveis documentadas com valores vazios. O Git ignorou os caminhos locais simulados, disponibilizou `.env.example` para versionamento e não apontou erros de espaço em branco no diff dos arquivos rastreados.
-- Testes da aplicação indisponíveis, pois ainda não existem código executável nem suíte de testes.
+| Item | Estado | Evidência e pendência |
+| --- | --- | --- |
+| Documentação inicial e configuração de exemplo | VALIDATED | Entrega do Prompt 01 conferida na `main`. O exemplo contém seis campos vazios e as regras de exclusão foram conferidas. |
+| Governança, requisitos e memória permanente | VALIDATED | Validação documental do Prompt 02 com inventário, referências, estados, critérios e controles registrados no repositório. |
+| Funcionalidades parcialmente implementadas | NOT_STARTED | Nenhum módulo com implementação parcial observada. |
+| Aplicação, testes e módulos de negócio | NOT_STARTED | Checkout sem código da aplicação, manifesto, lockfile, banco, migrações, suíte ou workflows de CI. Os 25 módulos e seus critérios estão em [inventário](MODULES.md). |
+| Agentes operacionais, automação e operação 24 horas | NOT_STARTED | Controles e níveis definidos em [governança](AI_GOVERNANCE.md). Implementação e testes operacionais pendentes. |
 
-A rede do ambiente restringiu o acesso direto a alguns sites de documentação. Para a análise desta etapa foram usadas fontes oficiais acessíveis em repositórios e no registro de pacotes. Confira as fontes em [arquitetura](ARCHITECTURE.md).
+## Integrações e dependências externas
 
-## Pendências
+GitHub está em uso para versionamento e revisão do repositório. Nenhuma integração operacional da plataforma está configurada. Contas, acesso, ambientes, credenciais, planos e validações de Railway, Supabase, OpenAI e demais fornecedores dependem das entregas que os utilizarem. Programas de afiliados, canais e n8n continuam previstos ou opcionais, conforme o [registro de integrações](INTEGRATIONS.md).
 
-- Autorizar a etapa 02 e escolher seu escopo exato conforme o [roadmap](ROADMAP.md).
-- Confirmar versões exatas e gerar o lockfile durante o scaffold. Adicionar e executar os scripts de verificação aplicáveis.
-- Quando necessário, definir contas, região, orçamento e ambientes e configurar credenciais diretamente no gerenciador de segredos. Confirmar termos e acesso ao primeiro programa antes da integração.
-- Produção contínua, métricas, dados reais, rotinas de recuperação e políticas executáveis de publicação e gasto dependem de desenvolvimento e validação futuros.
+## Verificações e erros conhecidos
 
-A validação da etapa 01 pode ser executada localmente com Git. Veja [desenvolvimento e implantação](DEVELOPMENT.md).
+- Prompt 01, histórico. Foram conferidos os 12 arquivos da entrega na `main`, comparados com os arquivos locais. A revisão inicial registrou 26 referências internas válidas e regras Git verificadas.
+- Prompt 02. Foram conferidos escopo do diff, referências Markdown locais, catálogo de módulos e dependências, estados, agentes e níveis, modelo de relatório, campos vazios do exemplo e regras de exclusão do Git.
+- Testes da aplicação, CI do aplicativo, integrações operacionais, produção e validação de operação contínua permanecem indisponíveis nesta entrega. Não há erro crítico conhecido no escopo documental.
+
+## Próxima etapa recomendada
+
+**Prompt 03 — Arquitetura Central**, mediante solicitação do proprietário. Use os requisitos, as dependências e os critérios de aceite registrados como entradas da arquitetura. Confirme contas, custos e acessos somente quando a etapa autorizada exigir. Consulte o [roadmap](ROADMAP.md) para a distinção entre sequência de prompts e fases do produto.
