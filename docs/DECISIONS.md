@@ -42,3 +42,31 @@ Decisões de impacto financeiro, contratual, arquitetural relevante ou de segura
 | Impacto e riscos | A equipe deverá atualizar os registros pertinentes. Divergência entre documentos é um risco tratado por referência cruzada e revisão de consistência. A decisão preserva a stack aprovada e estabelece políticas para entrega futura. |
 | Possibilidade de reversão | Revisar a estrutura mediante novo ADR e PR e preservar histórico, referências e registros de aprovação. |
 | Estado de aprovação | APROVADA para documentação pelo escopo explícito do Prompt 02. Ativação operacional depende das aprovações e validações futuras previstas nas políticas. |
+
+## ADR-008 · Workspaces e versões da fundação
+
+| Campo | Registro |
+| --- | --- |
+| Identificador e data | ADR-008 · 7 de dezembro de 2026. |
+| Contexto e problema | O Prompt 03 autoriza pnpm com workspaces. É necessário compartilhar contratos e manter web e Worker executáveis separadamente. |
+| Alternativas consideradas | Manter npm e pacotes isolados, usar npm workspaces ou adotar pnpm workspaces com resolução explícita. |
+| Decisão e justificativa | Usar pnpm 11.25.0 com Node.js 24.22.3 LTS, substituindo a referência a npm no ADR-003. O protocolo `workspace:*` força dependências internas e o lockfile único reproduz as duas compilações. |
+| Impacto e riscos | Next.js 16.5.1 com React 19.3.1, Tailwind 4.3.5, TypeScript 6.0.3 strict, Zod 4.6.7, Vitest 5.1.2, ESLint 10.16.0, Prettier 3.10.2 e esbuild 0.28.2. Usar o plugin oficial do Next.js e typescript-eslint com ESLint 10. A configuração agregada do Next ainda traz plugins com pares de ESLint até 9 na versão consultada. As exceções de idade de publicação do pnpm são limitadas às versões fixas consultadas de Next.js e typescript-eslint e aos seus componentes alinhados. |
+| Reversão | Alterar o gerenciador apenas por ADR e PR, migrando e verificando o lockfile, a CI e os containers. |
+| Estado de aprovação | APROVADA para a fundação pelo Prompt 03. |
+
+Referências em [Next.js](https://github.com/vercel/next.js/blob/v16.5.1/docs/01-app/01-getting-started/01-installation.mdx), [pacotes do pnpm](https://github.com/pnpm/pnpm.io/blob/main/docs/workspaces.md), [Vitest](https://github.com/vitest-dev/vitest/blob/main/docs/guide/index.md) e metadados do registro npm.
+
+## ADR-009 · Fila PostgreSQL
+
+| Campo | Registro |
+| --- | --- |
+| Identificador e data | ADR-009 · 7 de dezembro de 2026. |
+| Contexto e problema | Processar no Worker sem um serviço de fila adicional e sobreviver a reinícios quando houver banco validado. |
+| Alternativas consideradas | pg-boss mantém jobs no PostgreSQL, utiliza `SKIP LOCKED` e documenta opções de tentativas, cron e filas de falhas. Graphile Worker usa PostgreSQL e oferece tentativas, prioridades, cron e chaves de deduplicação. O uso de notificações com Graphile exige testar sessão persistente e reconexão. Ambas dependem de permissões de migração, versão e conectividade. Uma implementação própria aumentaria manutenção e exigiria comprovar recuperação e concorrência. |
+| Decisão e justificativa | Selecionar pg-boss como primeiro candidato à prova de conceito e manter somente o contrato no Prompt 03. Os recursos documentados cobrem o desenho inicial sem contratar outra infraestrutura. Instalação e adoção definitiva exigem validar compatibilidade, falhas, duplicação, cron, carga e custos no banco isolado. |
+| Impacto e riscos | Node e a referência PostgreSQL 17 atendem aos mínimos documentados pelo pg-boss. Priorizar conexão direta com TLS ou pooler em modo sessão se a rede exigir IPv4. Validar comportamento do adaptador com permissões mínimas e orçamento de conexões. Deduplicação da fila não garante efeito externo único. |
+| Reversão | Trocar o adaptador sem mudar o contrato de consumo. Se houver produção ativa, pausar e planejar migração ou drenagem dos jobs e sua trilha de auditoria. |
+| Estado de aprovação | APROVADA para avaliação e contrato local. A ativação em ambiente real permanece pendente. |
+
+Referências em [pg-boss](https://github.com/timgit/pg-boss), [Graphile Worker](https://github.com/graphile/worker) e [conexões do Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres).

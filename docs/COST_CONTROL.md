@@ -19,3 +19,8 @@ Planejamento para integração futura. Preços, planos, moedas, franquias e limi
 - Reserve o custo máximo esperado antes da execução com controle de concorrência e idempotência. Após a confirmação, consolide o débito e libere a reserva remanescente. Em resultado ambíguo, mantenha a reserva até conciliar. Considere retentativas e custos indiretos.
 - Alerte nos patamares aprovados. Ao atingir qualquer limite aplicável, suspenda automaticamente as operações daquele escopo. Bloqueie novas ações faturáveis se faltarem dados confiáveis para verificar os limites. Serviços com cobrança de base exigem acompanhamento próprio. Verifique quais limites de provedor são alertas e quais interrompem cobranças.
 - Somente o proprietário pode aprovar contratação, aumento de orçamento ou reativação após revisão. Mantenha a trilha de aprovações. Os testes financeiros seguem a [estratégia de testes](TESTING.md).
+
+
+## Decisões da fundação
+
+A web e o Worker usam o mesmo repositório, sem serviços de mensagens, banco real ou SDKs externos nesta etapa. A concorrência configurável, a espera entre consultas, o modo inativo sem fila e o nível mínimo de logs reduzem consumo. A infraestrutura futura pode exigir expansão de processos ou banco se as métricas de latência, memória ou conexões justificarem. Avalie lote, retenção, deduplicação e cache antes de adicionar recursos. A política de permissão do CORE bloqueia operações pagas por padrão. Reserva e conciliação de orçamento permanecem previstas.

@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## Prompt 03 · 7 de dezembro de 2026
+
+- Adicionados monorepo pnpm, web Next.js, APIs de saúde, Worker independente e tarefa técnica local.
+- Criados contratos de execução, IDs multimarca, política de autonomia, configuração validada, logs estruturados, tokens reutilizáveis e contratos de adaptadores.
+- Adicionados Vitest, smoke dos serviços compilados, CI e configurações Docker.
+- Documentadas filas, agendamento, persistência, isolamento futuro e execução local. A modelagem definitiva permanece no Prompt 04.
+
 ## Prompt 02 · 7 de dezembro de 2026
 
 - Centralizadas as instruções obrigatórias dos agentes, o protocolo de 14 passos e o fluxo de versionamento e revisão.

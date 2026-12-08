@@ -8,7 +8,8 @@ Cada prompt começa sob solicitação explícita. A sequência abaixo registra o
 | --- | --- |
 | 01 · Preparação inicial | Inventário, documentação, regras iniciais e arquivos de configuração de exemplo. |
 | 02 · Governança e memória permanente | Requisitos, módulos, integrações, políticas operacionais e protocolo documental. |
-| 03 · Arquitetura Central | Próximo prompt recomendado. O escopo detalhado será definido na solicitação correspondente. |
+| 03 · Arquitetura Central e Fundação Tecnológica | Monorepo, web, API, Worker, contratos, governança operacional inicial e CI. |
+| 04 · Modelagem de dados | Próximo prompt recomendado. O escopo detalhado será definido na solicitação correspondente. |
 
 ## Fases do produto
 

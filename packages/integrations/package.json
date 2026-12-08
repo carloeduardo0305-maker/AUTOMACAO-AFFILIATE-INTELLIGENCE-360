@@ -1,0 +1,11 @@
+{
+  "name": "@ai360/integrations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@ai360/contracts": "workspace:*",
+    "@ai360/core": "workspace:*"
+  }
+}

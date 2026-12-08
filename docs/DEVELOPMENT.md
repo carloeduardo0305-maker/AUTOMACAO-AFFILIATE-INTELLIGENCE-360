@@ -26,40 +26,29 @@ O resultado esperado é `1`, que indica que `.env.example` está disponível par
 - Preserve o histórico compartilhado. Use um PR com `git revert` para reverter código já incorporado e execute as verificações pertinentes. Alterações destrutivas ficam fora do procedimento padrão.
 - Versione migrações no código. Teste aplicação e plano de reversão ou correção progressiva em ambiente isolado. Se uma migração já aplicada mudar, crie outra migração. Antes de migrar produção, confirme backup, compatibilidade e plano aprovado de recuperação.
 
-## Desenvolvimento após o scaffold
+## Comandos da fundação
 
-1. Use a versão de Node.js registrada no projeto. Confira com `node --version` e `npm --version`.
-2. Após o manifesto e o lockfile existirem, rode `npm ci` na raiz para instalar a árvore registrada.
-3. Quando um módulo exigir variáveis locais, copie `.env.example` para `.env.local` somente se esse arquivo ainda não existir. Preencha apenas as variáveis do módulo com dados de desenvolvimento.
-4. Na branch de trabalho, inicie o servidor com `npm run dev` quando o script existir. Abra a URL local indicada pelo terminal.
-5. Antes de enviar mudanças para revisão, registre as verificações executadas e atualize a documentação afetada.
+Use o Node indicado em `.node-version` e a versão do pnpm indicada no `packageManager` na raiz. Execute os comandos na raiz do repositório.
 
-## Testes após a implementação
-
-O scaffold deverá registrar os scripts reais no manifesto. A convenção proposta é `npm run lint` para lint, `npm run typecheck` para tipos, `npm run build` para build e `npm test` quando houver suíte. Confira os comandos disponíveis com `npm run`.
-
-- Execute checagens locais e reproduza-as em CI com a mesma versão de Node e o lockfile. Adicione testes para novas funcionalidades e regressões relevantes, seguindo a [estratégia de testes](TESTING.md).
-- Cubra regras críticas e permissões. Para tarefas e integrações, teste reprocessamento, timeout, negação e limite de uso com dados sintéticos. Exercite integrações reais apenas em ambiente e escopo autorizados.
-- Registre o comando, o resultado e as verificações pendentes. Scripts ausentes devem ser registrados como indisponíveis.
-
-## Implantação futura no Railway
-
-1. Com autorização para o ambiente e orçamento aprovados, configure um serviço de homologação no Railway e um projeto Supabase isolado. Restrinja acessos, configure as variáveis necessárias e confirme as versões em uso e a conectividade. Ao usar variáveis `NEXT_PUBLIC_`, forneça os valores permitidos durante o build.
-2. Revise a mudança via pull request no GitHub e execute o pipeline de verificação. Use o build reproduzível e os comandos do manifesto. Para o servidor Next.js padrão, a proposta é `npm run build` seguido de `npm run start`, com escuta na porta `PORT` do Railway. Confirme o comportamento no scaffold.
-3. Quando houver migração, valide-a em homologação. Antes de aplicá-la em produção, confirme backup e recuperação compatíveis com o plano e identifique mudanças incompatíveis com a versão anterior do aplicativo.
-4. Valide a aplicação em homologação, incluindo saúde do serviço, permissões e operações críticas. Verifique logs, métricas e limites. Configure o caminho de health check após ele existir e ser testado.
-5. Promova a revisão aprovada por uma ação humana explícita. Configure a conexão com o GitHub de modo que pushes e merges não implantem produção automaticamente sem essa aprovação.
-6. Após implantar, confira versão, saúde, erros e custos. Se houver uma falha, pause os fluxos afetados. Reimplante uma versão conhecida quando compatível com o banco e aplique o plano de recuperação testado para alterações de dados. Registre efeito, causa e correção.
-
-## Variáveis previstas
-
-| Variável | Uso |
+| Comando | Finalidade |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | URL pública do projeto Supabase. |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Chave publicável para clientes com políticas de acesso configuradas. |
-| `SUPABASE_SECRET_KEY` | Chave de servidor para operações privilegiadas que justifiquem seu uso. |
-| `DATABASE_URL` | Conexão PostgreSQL com TLS para os processos que precisarem de SQL. Defina a credencial conforme o papel e o ambiente. |
-| `OPENAI_API_KEY` | Credencial de servidor para IA após aprovação de integração e custo. |
-| `OPENAI_MODEL` | Modelo aprovado para o caso de uso de IA. |
+| `pnpm install --frozen-lockfile` | Instalar exatamente o que está no lockfile após baixar o repositório. |
+| `pnpm dev` | Iniciar a web e o Worker local em paralelo. |
+| `pnpm dev:web` | Iniciar apenas a web na porta 3000. |
+| `pnpm dev:worker` | Iniciar apenas o Worker com uma tarefa técnica e saúde na porta 3001. |
+| `pnpm build` | Gerar a web standalone e compilar o Worker para Node.js. |
+| `pnpm lint` | Executar ESLint, incluindo regras do Next.js na web. |
+| `pnpm typecheck` | Verificar TypeScript strict nos pacotes, testes e aplicações. |
+| `pnpm test` | Executar a suíte Vitest. |
+| `pnpm test:smoke` | Após o build, iniciar processos compilados, testar rotas e encerramento e fechar os processos. |
+| `pnpm format:check` | Verificar formatação do código, manifestos, scripts e workflows. |
 
-Os nomes são uma referência inicial. Preencha cada variável somente quando houver um módulo que a utilize. O ambiente Railway fornece `PORT` ao serviço e os detalhes de migração e limites de gasto serão definidos junto aos módulos que os utilizarem.
+Para rodar web e Worker sem interferência de outras variáveis, use os padrões ou configure a raiz conforme [configuração](CONFIGURATION.md). O comando de desenvolvimento injeta somente a fila local de teste.
+
+## Como conferir o CI no GitHub
+
+1. Abra o repositório no GitHub e selecione **Pull requests**. Abra o PR que contém a mudança.
+2. Na aba **Checks**, selecione **CI da fundação** e abra **Lint, tipos, testes e build**. Leia a primeira etapa com falha, se houver.
+3. Na aba **Actions**, selecione **CI da fundação** para conferir as execuções na `main` ou acioná-las manualmente com **Run workflow** se tiver permissão.
+
+O workflow falha quando qualquer verificação falha. Marcar o check como obrigatório no GitHub depende das regras da branch e da disponibilidade no plano. O workflow faz verificações e não publica em produção. Siga [implantação futura](DEPLOYMENT.md) para o procedimento de entrega autorizado.

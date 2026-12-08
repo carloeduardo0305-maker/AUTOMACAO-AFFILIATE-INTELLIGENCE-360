@@ -1,10 +1,10 @@
 # Inventário de módulos
 
-Os identificadores são estáveis em requisitos, políticas, incidentes e futuras entregas. As dependências abaixo são previstas para casos de uso, não dependências entre pacotes. Nenhum dos módulos foi iniciado neste prompt. Os estados seguem o [vocabulário do projeto](PROJECT_STATE.md#estados-padronizados).
+Os identificadores são estáveis em requisitos, políticas, incidentes e futuras entregas. As dependências abaixo são previstas para casos de uso, não dependências entre pacotes. O Prompt 03 testou a fundação do CORE e os contratos usados pelos processos iniciais. Os critérios gerais e os demais estados pertencem a cada módulo. Os estados seguem o [vocabulário do projeto](PROJECT_STATE.md#estados-padronizados).
 
 | ID | Finalidade | Dependências previstas | Estado atual | Aceite geral |
 | --- | --- | --- | --- | --- |
-| CORE | Organizar configuração, contratos comuns e execução de casos de uso. | Ambiente de execução, persistência quando necessária | NOT_STARTED | Chamar casos de uso por interfaces estáveis e validar configuração por ambiente. |
+| CORE | Organizar configuração, contratos comuns e execução de casos de uso. | Ambiente de execução, persistência quando necessária | TESTED | Chamar casos de uso por interfaces estáveis e validar configuração por ambiente. |
 | AUTH | Autenticar e autorizar operadores e serviços. | CORE, provedor de identidade | NOT_STARTED | Validar sessão, revogação e negação de acesso indevido. |
 | ADMIN | Oferecer painel de operação, aprovações e configurações. | CORE, AUTH | NOT_STARTED | Controlar ações por papel e auditar mudanças sensíveis. |
 | AFFILIATES | Gerenciar programas, termos e adaptadores autorizados. | CORE, COMPLIANCE, programas aprovados | NOT_STARTED | Registrar permissões e validar operações autorizadas em ambiente permitido. |
@@ -23,9 +23,9 @@ Os identificadores são estáveis em requisitos, políticas, incidentes e futura
 | TRACKING | Registrar atribuição e eventos verificáveis. | LINKS, COMPLIANCE, fontes autorizadas | NOT_STARTED | Deduplicar, rastrear origem e respeitar base legal e retenção. |
 | FINANCE | Conciliar receitas, custos e rentabilidade. | TRACKING, AFFILIATES, fontes de faturamento aprovadas | NOT_STARTED | Conciliar valores exatos com fontes e sinalizar divergências. |
 | OPTIMIZATION | Melhorar resultados com evidência comercial. | SCORING, CAMPAIGNS, TRACKING, FINANCE | NOT_STARTED | Justificar mudanças com baseline e aplicar somente as autorizadas. |
-| SUPERVISOR | Supervisionar integridade, filas e limites. | CORE, COMPLIANCE, sinais dos módulos ativos | NOT_STARTED | Detectar incidentes, alertar e acionar pausa auditável. |
+| SUPERVISOR | Supervisionar integridade, filas e limites. | CORE, COMPLIANCE, sinais dos módulos ativos | IN_PROGRESS | Detectar incidentes, alertar e acionar pausa auditável. |
 | RECOVERY | Recuperar tarefas e operações interrompidas. | CORE, SUPERVISOR e BACKUP quando houver restauração | NOT_STARTED | Recuperar falhas simuladas sem repetir efeitos externos. |
 | BACKUP | Gerar e validar cópias de segurança. | CORE, persistência e armazenamento aprovados | NOT_STARTED | Restaurar com integridade no prazo e na perda de dados aprovados. |
-| MULTIBRAND | Segregar configurações, dados e recursos por marca. | CORE, AUTH | NOT_STARTED | Comprovar isolamento em consultas, fila, mídia e exportações. |
+| MULTIBRAND | Segregar configurações, dados e recursos por marca. | CORE, AUTH | IN_PROGRESS | Comprovar isolamento em consultas, fila, mídia e exportações. |
 | SAAS | Oferecer a plataforma a clientes externos. | MULTIBRAND, AUTH, ADMIN, FINANCE, COMPLIANCE | NOT_STARTED | Comprovar isolamento por cliente e aprovar suporte, custos e requisitos legais. |
-| COMPLIANCE | Registrar, aplicar e auditar políticas. | CORE, políticas verificadas e autorizações do proprietário | NOT_STARTED | Bloquear operações fora das políticas e comprovar a trilha de decisão. |
+| COMPLIANCE | Registrar, aplicar e auditar políticas. | CORE, políticas verificadas e autorizações do proprietário | IN_PROGRESS | Bloquear operações fora das políticas e comprovar a trilha de decisão. |
