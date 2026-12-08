@@ -65,10 +65,19 @@ web_modules/
 # Yarn Integrity file
 .yarn-integrity
 
-# dotenv environment variable files
+# Local environment files and private keys
 .env
 .env.*
+.envrc
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
