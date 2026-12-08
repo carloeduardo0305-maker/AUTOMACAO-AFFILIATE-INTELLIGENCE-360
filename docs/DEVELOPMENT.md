@@ -19,6 +19,13 @@ echo $?
 
 O resultado esperado é `1`, que indica que `.env.example` está disponível para versionamento. Abra o arquivo e confira que os campos estão vazios. Os documentos esperados estão no [README](../README.md).
 
+## Versionamento e revisão
+
+- Adote versionamento semântico `MAJOR.MINOR.PATCH` para releases. Use `MAJOR` para mudanças incompatíveis no contrato público, `MINOR` para funcionalidades compatíveis e `PATCH` para correções compatíveis. Registre mudanças em [histórico](CHANGELOG.md). A primeira versão de release será definida quando houver uma entrega versionável.
+- Use branch isolada a partir da base verificada e commits descritivos. Abra um pull request quando aplicável com escopo, revisão, verificações, impactos e instruções de reversão. Confirme autorização ou revisão conforme o fluxo aplicável e respeite a proteção da branch principal quando disponível.
+- Preserve o histórico compartilhado. Use um PR com `git revert` para reverter código já incorporado e execute as verificações pertinentes. Alterações destrutivas ficam fora do procedimento padrão.
+- Versione migrações no código. Teste aplicação e plano de reversão ou correção progressiva em ambiente isolado. Se uma migração já aplicada mudar, crie outra migração. Antes de migrar produção, confirme backup, compatibilidade e plano aprovado de recuperação.
+
 ## Desenvolvimento após o scaffold
 
 1. Use a versão de Node.js registrada no projeto. Confira com `node --version` e `npm --version`.
@@ -31,7 +38,7 @@ O resultado esperado é `1`, que indica que `.env.example` está disponível par
 
 O scaffold deverá registrar os scripts reais no manifesto. A convenção proposta é `npm run lint` para lint, `npm run typecheck` para tipos, `npm run build` para build e `npm test` quando houver suíte. Confira os comandos disponíveis com `npm run`.
 
-- Execute checagens locais e reproduza-as em CI com a mesma versão de Node e o lockfile. Adicione testes de regressão compatíveis com o escopo de cada módulo.
+- Execute checagens locais e reproduza-as em CI com a mesma versão de Node e o lockfile. Adicione testes para novas funcionalidades e regressões relevantes, seguindo a [estratégia de testes](TESTING.md).
 - Cubra regras críticas e permissões. Para tarefas e integrações, teste reprocessamento, timeout, negação e limite de uso com dados sintéticos. Exercite integrações reais apenas em ambiente e escopo autorizados.
 - Registre o comando, o resultado e as verificações pendentes. Scripts ausentes devem ser registrados como indisponíveis.
 
